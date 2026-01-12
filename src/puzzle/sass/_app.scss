@@ -1,0 +1,85 @@
+@use './variable' as v;
+@use './mixin' as m;
+
+.inner {
+  @include m.size(v.$layout-w, auto);
+  margin: 0 auto;
+  max-width: 1000px;
+}
+
+.header {
+  @include m.size(v.$layout-w, v.$header-footer-h);
+  background: v.$navy;
+  position: relative;
+
+  &__list {
+    @include m.size(v.$header-panel-w, v.$header-panel-h);
+    background: v.$white;
+
+    position: absolute;
+    top: v.$sp-20;
+    right: v.$sp-20;
+
+    padding: v.$sp-10;
+
+    @include m.flex(space-between, center);
+  }
+
+  &__item {
+    @include m.size(v.$square);
+  }
+
+  @each $name in v.$classNames {
+    $i: index(v.$classNames, $name);
+
+    &__item--#{$name} {
+      background: nth(v.$buttonColor, $i);
+    }
+  }
+}
+
+.content {
+  @include m.flex();
+}
+
+.sidebar {
+  @include m.size(v.$sidebar-w, v.$content-h);
+  background: v.$green;
+}
+
+.main {
+  @include m.size(v.$main-w, v.$content-h);
+  background: v.$red;
+
+  padding-top: v.$sp-40;
+  padding-left: v.$sp-40;
+
+  &__list {
+    @include m.flex();
+    flex-direction: column;
+    gap: v.$sp-20;
+  }
+
+  &__card {
+    @include m.size(v.$main-card-w, v.$main-card-h);
+    background: v.$white;
+    padding: v.$sp-5;
+  }
+
+  &__bar {
+    @include m.size(v.$bar-w, v.$bar-h);
+  }
+
+  @each $name in v.$classNames {
+    $i: index(v.$classNames, $name);
+
+    &__bar--#{$name} {
+      background: nth(v.$buttonColor, $i);
+    }
+  }
+}
+
+.footer {
+  @include m.size(v.$layout-w, v.$header-footer-h);
+  background: v.$brown;
+}
