@@ -1,0 +1,10 @@
+@mixin size($w, $h: $w) {
+  width: $w;
+  height: $h;
+}
+
+@mixin flex($jc: flex-start, $ai: stretch) {
+  display: flex;
+  justify-content: $jc;
+  align-items: $ai;
+}
